@@ -917,17 +917,25 @@ img.logo-img {
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width: 100%;
     border: 1px solid #ddd;
     background: #fafafa;
     padding: 14px 15px;
     outline: none;
     transition: 0.2s ease;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--black);
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
     border-color: var(--orange);
     background: var(--white);
 }
@@ -935,6 +943,49 @@ img.logo-img {
 .form-group textarea {
     min-height: 140px;
     resize: vertical;
+}
+
+.field-error {
+    display: none;
+    color: #c62828;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field-error:not(:empty) {
+    display: block;
+}
+
+.form-group [aria-invalid="true"] {
+    border-color: #c62828;
+    background: #fff5f5;
+}
+
+.form-status {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(0, 215, 43, 0.4);
+    background: rgba(0, 215, 43, 0.06);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.form-status[data-fs-active] {
+    display: block;
+}
+
+.form-status-error {
+    border-color: rgba(198, 40, 40, 0.4);
+    background: rgba(198, 40, 40, 0.05);
+    color: #c62828;
+    font-weight: 500;
+}
+
+.form-submit[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 .form-submit {
